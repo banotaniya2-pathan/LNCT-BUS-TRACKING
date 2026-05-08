@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Driver GPS</title>
+
+<script src=
+"https://cdn.socket.io/4.5.4/socket.io.min.js">
+</script>
+
+</head>
+
+<body>
+
+<h2>Driver GPS Tracking</h2>
+
+<select id="busSelect">
+
+<option>VIDISHA-1</option>
+<option>VIDISHA-2</option>
+
+<option>SEHORE-1</option>
+<option>SEHORE-2</option>
+
+<option>MANDIDEEP-1</option>
+<option>MANDIDEEP-2</option>
+
+<option>KOLAR-1</option>
+<option>KOLAR-2</option>
+
+<option>LALGHATI-1</option>
+<option>LALGHATI-2</option>
+
+<option>KALPANA NAGAR-1</option>
+<option>KALPANA NAGAR-2</option>
+
+</select>
+
+<script>
+
+const socket =
+io("http://localhost:3000");
+
+navigator.geolocation.watchPosition(
+
+(position)=>{
+
+let selectedBus =
+document.getElementById("busSelect").value;
+
+socket.emit("busLocation",{
+
+lat: position.coords.latitude,
+
+lng: position.coords.longitude,
+
+busNo:selectedBus
+
+});
+
+console.log(selectedBus);
+
+}
+
+);
+
+</script>
+
+</body>
+
+</html>

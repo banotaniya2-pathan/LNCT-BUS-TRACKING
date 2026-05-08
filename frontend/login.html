@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>LNCT Bus Tracking</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>LNCT Bus Tracking</h2>
+
+<input
+type="text"
+id="enrollment"
+placeholder="Enter Enrollment No">
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password">
+
+<button onclick="login()">
+
+Login
+
+</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let enrollment =
+
+document.getElementById(
+"enrollment"
+).value;
+
+let password =
+
+document.getElementById(
+"password"
+).value;
+
+// Dummy Login
+
+if(
+
+enrollment = "0176" && "0103" && "0157"
+
+&&
+
+password === "student"
+
+)
+
+{
+
+localStorage.setItem(
+"student",
+enrollment
+);
+
+window.location.href =
+"dashboard.html";
+
+}
+
+else{
+
+alert(
+"Invalid Enrollment Number or Password"
+);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
