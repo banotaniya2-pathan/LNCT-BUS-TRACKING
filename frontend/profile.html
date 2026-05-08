@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Profile</title>
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+
+font-family:Arial;
+
+background:#f0f2f5;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+height:100vh;
+
+}
+
+.profile-box{
+
+background:white;
+
+padding:40px;
+
+border-radius:10px;
+
+width:350px;
+
+box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+
+text-align:center;
+
+}
+
+img{
+
+width:100px;
+height:100px;
+
+border-radius:50%;
+
+margin-bottom:20px;
+
+}
+
+button{
+
+padding:12px 20px;
+
+background:#007bff;
+
+color:white;
+
+border:none;
+
+border-radius:5px;
+
+cursor:pointer;
+
+margin-top:20px;
+
+width:100%;
+
+}
+
+button:hover{
+
+background:#0056b3;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-box">
+
+<img src=
+"https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+<h2>LNCT Student</h2>
+
+<p>
+
+LNCT Bus Tracking User
+
+</p>
+
+<p id="studentEnrollment"></p>
+
+<p>
+
+Access Granted Successfully
+
+</p>
+
+<button onclick="goDashboard()">
+
+Go To Dashboard
+
+</button>
+
+</div>
+
+<script>
+
+// Enrollment Fetch
+
+let enrollment =
+
+localStorage.getItem(
+"studentEnrollment"
+);
+
+// Show Enrollment
+
+document.getElementById(
+"studentEnrollment"
+).innerHTML =
+
+"Enrollment: " + enrollment;
+
+// Dashboard Redirect
+
+function goDashboard(){
+
+window.location.href =
+"dashboard.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

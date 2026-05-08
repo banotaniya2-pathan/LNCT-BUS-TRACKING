@@ -60,6 +60,7 @@ studentLng
 
 const etaBox =
 document.getElementById("etaBox");
+
 // ================= SELECTED BUS =================
 
 let selectedBus = "KOLAR-1";
@@ -170,15 +171,6 @@ const routes = {
 
 ],
 
-"KALPANA":[
-
-[23.24,77.43],
-[23.24,77.42],
-[23.25,77.42],
-[23.25,77.41]
-
-]
-
 };
 
 // ================= DRAW ROUTES =================
@@ -197,9 +189,6 @@ L.polyline(routes.KOLAR,
 
 L.polyline(routes.LALGHATI,
 {color:'purple'}).addTo(map);
-
-L.polyline(routes.KALPANA,
-{color:'brown'}).addTo(map);
 
 // ================= BUS LIST =================
 
@@ -255,16 +244,6 @@ name:"LALGHATI-2",
 route:routes.LALGHATI
 },
 
-{
-name:"KALPANA-1",
-route:routes.KALPANA
-},
-
-{
-name:"KALPANA-2",
-route:routes.KALPANA
-}
-
 ];
 
 // ================= CREATE MOVING BUSES =================
@@ -287,23 +266,15 @@ icon:busIcon
 
 .bindPopup(bus.name);
 
-// Different Speed
+// ================= MOVE BUS =================
 
 setInterval(()=>{
-    // Hide Unselected Buses
 
-if(bus.name !== selectedBus){
+// ================= SHOW ONLY SELECTED BUS =================
 
-marker.remove();
-
-return;
-
-}
-else{
+if(bus.name === selectedBus){
 
 marker.addTo(map);
-
-}
 
 marker.setLatLng(
 bus.route[i]
@@ -348,6 +319,13 @@ ${Math.round(eta)} min
 </p>
 
 `;
+
+}
+
+}
+else{
+
+map.removeLayer(marker);
 
 }
 
