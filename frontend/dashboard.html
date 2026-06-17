@@ -1,9 +1,10 @@
+```html
 <!DOCTYPE html>
 <html>
 
 <head>
 
-<title>LNCT Bus Tracking</title>
+<title>LNCT Smart Transport System</title>
 
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet/dist/leaflet.css"/>
@@ -12,75 +13,388 @@ href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 "https://unpkg.com/leaflet/dist/leaflet.js">
 </script>
 
+<link href=
+"https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
 <style>
 
-body{
+*{
 margin:0;
 padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
 }
 
-#map{
+body{
+display:flex;
 height:100vh;
-width:100%;
+overflow:hidden;
+background:#0f172a;
 }
 
-#etaBox{
+/* SIDEBAR */
 
-position:absolute;
+#sidebar{
 
-top:10px;
-right:10px;
+width:320px;
 
-z-index:1000;
+background:#111827;
 
-background:white;
+color:white;
 
-padding:15px;
+padding:20px;
+
+overflow-y:auto;
+
+}
+
+.logo{
+
+font-size:24px;
+font-weight:600;
+margin-bottom:25px;
+
+}
+
+.section{
+
+margin-bottom:25px;
+
+}
+
+.section h3{
+
+margin-bottom:10px;
+
+}
+
+select{
+
+width:100%;
+
+padding:12px;
+
+border:none;
 
 border-radius:10px;
 
-width:250px;
+background:#1f2937;
+
+color:white;
+
+margin-bottom:15px;
+
+}
+
+/* RECOMMENDED BUS */
+
+#recommendedBus{
+
+background:#22c55e;
+
+padding:15px;
+
+border-radius:15px;
 
 font-size:18px;
 
-box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+font-weight:600;
+
+text-align:center;
+
+}
+
+/* MAP */
+
+#map{
+
+flex:1;
+
+height:100vh;
+
+}
+
+/* RIGHT PANEL */
+
+#rightPanel{
+
+width:350px;
+
+background:#111827;
+
+color:white;
+
+padding:20px;
+
+overflow-y:auto;
+
+}
+
+.panelTitle{
+
+font-size:22px;
+
+margin-bottom:20px;
+
+}
+
+.busCard{
+
+background:#1f2937;
+
+padding:20px;
+
+border-radius:15px;
+
+margin-bottom:20px;
+
+}
+
+.busCard h3{
+
+margin-bottom:15px;
+
+}
+
+.info{
+
+margin-bottom:10px;
+
+font-size:15px;
+
+}
+
+.live{
+
+color:#22c55e;
+
+font-weight:600;
 
 }
 
 </style>
 
 </head>
-<select id="busSelect">
-
-<option value="VIDISHA-1">VIDISHA-1</option>
-<option value="VIDISHA-2">VIDISHA-2</option>
-
-<option value="SEHORE-1">SEHORE-1</option>
-<option value="SEHORE-2">SEHORE-2</option>
-
-<option value="MANDIDEEP-1">MANDIDEEP-1</option>
-<option value="MANDIDEEP-2">MANDIDEEP-2</option>
-
-<option value="KOLAR-1">KOLAR-1</option>
-<option value="KOLAR-2">KOLAR-2</option>
-
-<option value="LALGHATI-1">LALGHATI-1</option>
-<option value="LALGHATI-2">LALGHATI-2</option>
-
-</select>
 
 <body>
 
-<div id="etaBox">
+<!-- LEFT SIDEBAR -->
 
-Waiting For Bus...
+<div id="sidebar">
+
+<div class="logo">
+
+🚌 LNCT Smart Transport
 
 </div>
 
+<div class="section">
+
+<h3>Select Area</h3>
+
+<select id="areaSelect">
+
+<option value="">Select Area</option>
+
+<option value="KOLAR">
+Kolar
+</option>
+
+<option value="MANDIDEEP">
+Mandideep
+</option>
+
+<option value="SEHORE">
+Sehore
+</option>
+
+<option value="VIDISHA">
+Vidisha
+</option>
+
+<option value="INDRAPURI">
+Indrapuri
+</option>
+
+</select>
+
+</div>
+
+<div class="section">
+
+<h3>Select Stop</h3>
+
+<select id="stopSelect">
+
+<option value="">
+Select Stop
+</option>
+
+</select>
+
+</div>
+
+<div id="recommendedBus">
+
+Recommended Bus:
+-
+
+</div>
+
+</div>
+
+<!-- MAP -->
+
 <div id="map"></div>
+
+<!-- RIGHT PANEL -->
+
+<div id="rightPanel">
+
+<div class="panelTitle">
+
+Live Bus Comparison
+
+</div>
+
+<!-- BUS 1 -->
+
+<div class="busCard">
+
+<h3 id="bus1Name">
+
+Bus 1
+
+</h3>
+
+<div class="info">
+
+Current Stop:
+<span id="bus1Current">
+    <div class="info">
+
+Next Stop:
+<span id="bus1Next">
+
+-
+
+</span>
+
+</div>
+
+-
+
+</span>
+
+</div>
+
+<div class="info">
+
+Distance:
+<span id="bus1Distance">
+
+0 km
+
+</span>
+
+</div>
+
+<div class="info">
+
+ETA:
+<span id="bus1ETA">
+
+0 min
+
+</span>
+
+</div>
+
+<div class="info live">
+
+Status:
+<span id="bus1Status">
+
+Waiting
+
+</span>
+
+</div>
+
+</div>
+
+<!-- BUS 2 -->
+
+<div class="busCard">
+
+<h3 id="bus2Name">
+
+Bus 2
+
+</h3>
+
+<div class="info">
+
+Current Stop:
+<span id="bus2Current">
+    <div class="info">
+
+Next Stop:
+<span id="bus2Next">
+
+-
+
+</span>
+
+</div>
+
+-
+
+</span>
+
+</div>
+
+<div class="info">
+
+Distance:
+<span id="bus2Distance">
+
+0 km
+
+</span>
+
+</div>
+
+<div class="info">
+
+ETA:
+<span id="bus2ETA">
+
+0 min
+
+</span>
+
+</div>
+
+<div class="info live">
+
+Status:
+<span id="bus2Status">
+
+Waiting
+
+</span>
+
+</div>
+
+</div>
+
+</div>
 
 <script src="app.js"></script>
 
 </body>
 
 </html>
+```

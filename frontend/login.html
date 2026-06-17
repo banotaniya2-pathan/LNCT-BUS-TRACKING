@@ -1,11 +1,166 @@
+```html
 <!DOCTYPE html>
 <html>
 
 <head>
 
-<title>LNCT Bus Tracking</title>
+<title>LNCT Smart Transport Login</title>
 
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#2563eb
+);
+
+overflow:hidden;
+
+}
+
+.login-box{
+
+width:420px;
+
+padding:40px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,0.15);
+
+border-radius:20px;
+
+box-shadow:
+0 8px 32px rgba(0,0,0,0.3);
+
+text-align:center;
+
+color:white;
+
+}
+
+.logo{
+
+font-size:30px;
+font-weight:600;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+font-size:14px;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+margin:12px 0;
+
+border:none;
+
+outline:none;
+
+border-radius:10px;
+
+background:rgba(255,255,255,0.1);
+
+color:white;
+
+font-size:15px;
+
+}
+
+input::placeholder{
+
+color:#cbd5e1;
+
+}
+
+button{
+
+width:100%;
+
+padding:14px;
+
+margin-top:20px;
+
+border:none;
+
+border-radius:10px;
+
+background:#3b82f6;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#2563eb;
+
+transform:translateY(-2px);
+
+}
+
+.footer{
+
+margin-top:20px;
+
+font-size:13px;
+
+color:#cbd5e1;
+
+}
+
+.error{
+
+margin-top:10px;
+
+font-size:14px;
+
+color:#fca5a5;
+
+}
+
+</style>
 
 </head>
 
@@ -13,23 +168,41 @@
 
 <div class="login-box">
 
-<h2>LNCT Bus Tracking</h2>
+<div class="logo">
+
+🚌 LNCT Smart Transport
+
+</div>
+
+<div class="subtitle">
+
+Real-Time College Bus Tracking System
+
+</div>
 
 <input
 type="text"
 id="enrollment"
-placeholder="Enter Enrollment No">
+placeholder="Example: 0176AL231141">
 
 <input
 type="password"
 id="password"
-placeholder="Enter Password">
+placeholder="Password">
 
 <button onclick="login()">
 
 Login
 
 </button>
+
+<p id="error" class="error"></p>
+
+<div class="footer">
+
+LNCT Group of Colleges, Bhopal
+
+</div>
 
 </div>
 
@@ -38,22 +211,21 @@ Login
 function login(){
 
 let enrollment =
-
 document.getElementById(
 "enrollment"
-).value;
+).value.trim();
 
 let password =
-
 document.getElementById(
 "password"
 ).value;
 
-// Dummy Login
+const enrollmentPattern =
+/^(0176|0103|0156)[A-Za-z]{2}[0-9]{6}$/;
 
 if(
 
-enrollment = "0176" && "0103" && "0157"
+enrollmentPattern.test(enrollment)
 
 &&
 
@@ -64,20 +236,22 @@ password === "student"
 {
 
 localStorage.setItem(
-"student",
+"studentEnrollment",
 enrollment
 );
 
-window.locationhref =
+window.location.href =
 "profile.html";
 
 }
 
 else{
 
-alert(
-"Invalid Enrollment Number or Password"
-);
+document.getElementById(
+"error"
+).innerHTML =
+
+"Enter valid LNCT Enrollment Number and Password";
 
 }
 
@@ -88,3 +262,4 @@ alert(
 </body>
 
 </html>
+```

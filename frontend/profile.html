@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html>
 
@@ -5,77 +6,147 @@
 
 <title>Student Profile</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
 
 body{
 
-margin:0;
-padding:0;
-
-font-family:Arial;
-
-background:#f0f2f5;
+height:100vh;
 
 display:flex;
-
 justify-content:center;
-
 align-items:center;
 
-height:100vh;
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#2563eb
+);
 
 }
 
-.profile-box{
+.profile-card{
 
-background:white;
+width:450px;
 
-padding:40px;
+background:rgba(255,255,255,0.08);
 
-border-radius:10px;
+backdrop-filter:blur(15px);
 
-width:350px;
+border:1px solid rgba(255,255,255,0.15);
 
-box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+border-radius:25px;
+
+padding:35px;
 
 text-align:center;
 
+color:white;
+
+box-shadow:
+0 8px 32px rgba(0,0,0,0.3);
+
 }
 
-img{
+.profile-img{
 
-width:100px;
-height:100px;
+width:120px;
+height:120px;
 
 border-radius:50%;
+
+border:4px solid white;
 
 margin-bottom:20px;
 
 }
 
-button{
+h2{
 
-padding:12px 20px;
+margin-bottom:10px;
 
-background:#007bff;
+}
 
-color:white;
+.tag{
 
-border:none;
+background:#3b82f6;
 
-border-radius:5px;
+padding:8px 15px;
 
-cursor:pointer;
+border-radius:20px;
+
+display:inline-block;
+
+margin-bottom:25px;
+
+font-size:14px;
+
+}
+
+.info{
+
+text-align:left;
 
 margin-top:20px;
 
+}
+
+.info p{
+
+margin:12px 0;
+
+font-size:16px;
+
+}
+
+.label{
+
+font-weight:600;
+
+color:#93c5fd;
+
+}
+
+button{
+
 width:100%;
+
+padding:15px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:12px;
+
+background:#3b82f6;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
 
 }
 
 button:hover{
 
-background:#0056b3;
+background:#2563eb;
+
+transform:translateY(-2px);
 
 }
 
@@ -85,30 +156,79 @@ background:#0056b3;
 
 <body>
 
-<div class="profile-box">
+<div class="profile-card">
 
-<img src=
-"https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<img
+class="profile-img"
+src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
 
 <h2>LNCT Student</h2>
 
+<div class="tag">
+
+Smart Transport User
+
+</div>
+
+<div class="info">
+
 <p>
 
-LNCT Bus Tracking User
+<span class="label">
+Enrollment:
+</span>
+
+<span id="studentEnrollment">
+Loading...
+</span>
 
 </p>
 
-<p id="studentEnrollment"></p>
+<p>
+
+<span class="label">
+Department:
+</span>
+
+CSE (AIML)
+
+</p>
 
 <p>
 
-Access Granted Successfully
+<span class="label">
+Semester:
+</span>
+
+6th Semester
 
 </p>
+
+<p>
+
+<span class="label">
+College:
+</span>
+
+LNCT Bhopal
+
+</p>
+
+<p>
+
+<span class="label">
+Access:
+</span>
+
+Granted ✅
+
+</p>
+
+</div>
 
 <button onclick="goDashboard()">
 
-Go To Dashboard
+Go To Bus Dashboard
 
 </button>
 
@@ -116,7 +236,7 @@ Go To Dashboard
 
 <script>
 
-// Enrollment Fetch
+// Get Enrollment From Login
 
 let enrollment =
 
@@ -130,7 +250,7 @@ document.getElementById(
 "studentEnrollment"
 ).innerHTML =
 
-"Enrollment: " + enrollment;
+enrollment;
 
 // Dashboard Redirect
 
@@ -146,3 +266,4 @@ window.location.href =
 </body>
 
 </html>
+```
